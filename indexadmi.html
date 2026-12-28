@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-en="Electronic Repair Kirambo - Admin" data-rw="Electronic Repair Kirambo - Ubuyobozi">Electronic Repair Kirambo - Admin</title>
+<link href="admin.css" rel="stylesheet"/>
+</head>
+<script>
+    if (sessionStorage.getItem("erk_admin_logged_in") !== "true") {
+      window.location.href = "login.html";
+   }
+</script>
+<body>
+<div class="sidebar">
+<h2 data-en="ERK Admin" data-rw="Ubuyobozi bwa ERK">ERK Admin</h2>
+<p class="brand">Electronic Repair Kirambo</p>
+<div class="language-switch">
+<select id="languageSelect" onchange="changeLanguage(this.value)">
+<option value="en">🇬🇧 English</option>
+<option value="rw">🇷🇼 Kinyarwanda</option>
+</select>
+</div>
+<nav>
+<a data-en="Dashboard" data-rw="Imbonerahamwe" href="#" onclick="showPage('dashboard')">Dashboard</a>
+<a data-en="Products" data-rw="Ibicuruzwa" href="#" onclick="showPage('products')">Products</a>
+<a data-en="Repairs" data-rw="Ibyo Gusana" href="#" onclick="showPage('repairs')">Repairs</a>
+<a data-en="Customers" data-rw="Abakiriya" href="#" onclick="showPage('customers')">Customers</a>
+<a data-en="Sales" data-rw="Ibyagurishijwe" href="#" onclick="showPage('sales')">Sales</a>
+</nav>
+<button class="logout" data-en="Logout" data-rw="Gusohoka" onclick="logout()">
+    Logout
+</button>
+</div>
+<main class="main">
+<header>
+<div>
+<h1 data-en="Dashboard" data-rw="Imbonerahamwe" id="pageTitle">Dashboard</h1>
+<p data-en="Welcome to Electronic Repair Kirambo" data-rw="Murakaza neza kuri Electronic Repair Kirambo">
+           Welcome to Electronic Repair Kirambo
+        </p>
+</div>
+<div class="admin" data-en="Administrator" data-rw="Umuyobozi">
+         Administrator
+    </div>
+</header>
+<!-- DASHBOARD -->
+<section class="page" id="dashboard">
+<div class="cards">
+<div class="card">
+<h3 data-en="Total Products" data-rw="Ibicuruzwa Byose">Total Products</h3>
+<h2 id="totalProducts">0</h2>
+</div>
+<div class="card">
+<h3 data-en="Total Repairs" data-rw="Ibyo Gusana Byose">Total Repairs</h3>
+<h2 id="totalRepairs">0</h2>
+</div>
+<div class="card">
+<h3 data-en="Total Customers" data-rw="Abakiriya Bose">Total Customers</h3>
+<h2 id="totalCustomers">0</h2>
+</div>
+<div class="card">
+<h3 data-en="Total Sales" data-rw="Igiteranyo cy&rsquo;Amafaranga Yagurishijwe">Total Sales</h3>
+<h2 id="totalSales">0 RWF</h2>
+</div>
+</div>
+<div class="stat-card">
+<h3 data-en="Total Number of Sales" data-rw="Umubare Wose w&rsquo;Ibicuruzwa Byagurishijwe">Total Number of Sales</h3>
+<h2 id="totalSalesCount">0</h2>
+</div>
+<div class="panel">
+<h2 data-en="Welcome to your Admin Dashboard" data-rw="Murakaza neza ku rubuga rw&rsquo;ubuyobozi">Welcome to your Admin Dashboard</h2>
+<p data-en="Manage your electronics repair business from one place." data-rw="Genzura ibikorwa by&rsquo;ubucuruzi bwo gusana ibikoresho by&rsquo;ikoranabuhanga ahantu hamwe.">Manage your electronics repair business from one place.</p>
+</div>
+<div class="recent-sales">
+<h2 data-en="Recent Sales" data-rw="Ibyagurishijwe Vuba">Recent Sales</h2>
+<table>
+<thead>
+<tr>
+<th data-en="Product" data-rw="Igicuruzwa">Product</th>
+<th data-en="Quantity" data-rw="Umubare">Quantity</th>
+<th data-en="Total" data-rw="Igiteranyo">Total</th>
+<th data-en="Date" data-rw="Itariki">Date</th>
+</tr>
+</thead>
+<tbody id="recentSalesList">
+</tbody>
+</table>
+</div>
+<div class="panel">
+<h2 data-en="Low Stock Alert" data-rw="Imenyesha ry&rsquo;Ibicuruzwa Bike">Low Stock Alert</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-en="Product" data-rw="Igicuruzwa">Product</th>
+<th data-en="Category" data-rw="Icyiciro">Category</th>
+<th data-en="Available Quantity" data-rw="Umubare Usigaye">Available Quantity</th>
+<th data-en="Status" data-rw="Imiterere">Status</th>
+</tr>
+</thead>
+<tbody id="lowStockList"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- PRODUCTS -->
+<section class="page hidden" id="products">
+<div class="panel">
+<h2 data-en="Add New Product / Accessory" data-rw="Ongeramo Igicuruzwa / Igikoresho Gishya">Add New Product / Accessory</h2>
+<form id="productForm">
+<input data-en-placeholder="Product name (e.g. Charger)" data-rw-placeholder="Izina ry&rsquo;igicuruzwa (urugero: Chajeri)" id="productName" placeholder="Product name (e.g. Charger)" required=""/>
+<input data-en-placeholder="Category (e.g. Accessories)" data-rw-placeholder="Icyiciro (urugero: Ibikoresho)" id="productCategory" placeholder="Category (e.g. Accessories)" required=""/>
+<input data-en-placeholder="Price (RWF)" data-rw-placeholder="Igiciro (RWF)" id="productPrice" min="0" placeholder="Price (RWF)" required="" type="number"/>
+<input data-en-placeholder="Quantity" data-rw-placeholder="Umubare" id="productQuantity" min="0" placeholder="Quantity" required="" type="number"/>
+<label data-en="Choose Product Image" data-rw="Hitamo Ifoto y&rsquo;Igicuruzwa" for="productImage">Choose Product Image</label>
+<input accept="image/*" id="productImage" required="" type="file"/>
+<div>
+<img alt="Product Preview" data-en-alt="Product Preview" data-rw-alt="Ishusho y&rsquo;Igicuruzwa" id="imagePreview" src="" style="display:none; width:150px; height:150px; object-fit:cover; margin-top:10px;"/>
+</div>
+<button data-en="Add Product" data-rw="Ongeramo Igicuruzwa" type="submit">Add Product</button>
+</form>
+</div>
+<div class="panel">
+<h2 data-en="Product Inventory" data-rw="Ububiko bw&rsquo;Ibicuruzwa">Product Inventory</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-en="Product" data-rw="Igicuruzwa">Product</th>
+<th data-en="Category" data-rw="Icyiciro">Category</th>
+<th data-en="Price" data-rw="Igiciro">Price</th>
+<th data-en="Quantity" data-rw="Umubare">Quantity</th>
+<th data-en="Image" data-rw="Ifoto">Image</th>
+<th data-en="Status" data-rw="Imiterere">Status</th>
+<th data-en="Action" data-rw="Igikorwa">Action</th>
+</tr>
+</thead>
+<input data-en-placeholder="Search  Product..." data-rw-placeholder="Shakisha igicuruzwa..." id="productSearch" oninput="render()" placeholder="Search  Product..." type="text"/>
+<tbody id="productList"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- REPAIRS -->
+<section class="page hidden" id="repairs">
+<div class="panel">
+<h2 data-en="Register Repair" data-rw="Andikisha Igikoresho Gisanywa">Register Repair</h2>
+<form id="repairForm">
+<input data-en-placeholder="Customer name" data-rw-placeholder="Izina ry&rsquo;Umukiriya" id="repairCustomer" placeholder="Customer name" required=""/>
+<input data-en-placeholder="Phone number" data-rw-placeholder="Nimero ya Telefone" id="phone" placeholder="Phone number" required="" type="tel"/>
+<input data-en-placeholder="Device (e.g. Samsung phone)" data-rw-placeholder="Igikoresho (urugero: Telefone ya Samsung)" id="deviceName" placeholder="Device (e.g. Samsung phone)" required=""/>
+<input data-en-placeholder="Problem description" data-rw-placeholder="Sobanura Ikibazo cy&rsquo;Igikoresho" id="repairProblem" placeholder="Problem description" required=""/>
+<select id="repairStatus">
+<option data-en="Pending" data-rw="Birategereje" value="Pending">Pending</option>
+<option data-en="In Progress" data-rw="Birimo Gukorwa" value="In Progress">In Progress</option>
+<option data-en="Completed" data-rw="Byarangiye" value="Completed">Completed</option>
+</select>
+<button data-en="Save Repair" data-rw="Bika Amakuru yo Gusana" type="submit">Save Repair</button>
+</form>
+</div>
+<div class="panel">
+<h2 data-en="Repair Records" data-rw="Amakuru y&rsquo;Ibyasanywe">Repair Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-en="Repair Code" data-rw="Kode yo Gusana">Repair Code</th>
+<th data-en="Customer" data-rw="Umukiriya">Customer</th>
+<th data-en="Phone" data-rw="Telefone">Phone</th>
+<th data-en="Device" data-rw="Igikoresho">Device</th>
+<th data-en="Model" data-rw="Ubwoko bw&rsquo;Igikoresho">Model</th>
+<th data-en="Problem" data-rw="Ikibazo">Problem</th>
+<th data-en="Status" data-rw="Imiterere">Status</th>
+<th data-en="Date" data-rw="Itariki">Date</th>
+<th data-en="Action" data-rw="Igikorwa">Action</th>
+</tr>
+</thead>
+<input data-en-placeholder="Search by repair code, customer, phone or device..." data-rw-placeholder="Shakisha ukoresheje kode yo gusana, umukiriya, telefone cyangwa igikoresho..." id="repairSearch" oninput="renderRepairs()" placeholder="Search by repair code, customer, phone or device..." type="text"/>
+<tbody id="repairList"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- CUSTOMERS -->
+<section class="page hidden" id="customers">
+<div class="panel">
+<h2 data-en="Register Customer" data-rw="Andikisha Umukiriya">Register Customer</h2>
+<form id="customerForm">
+<input data-en-placeholder="Customer name" data-rw-placeholder="Izina ry&rsquo;Umukiriya" id="customerName" placeholder="Customer name" required=""/>
+<input data-en-placeholder="Phone number" data-rw-placeholder="Nimero ya Telefone" id="customerPhone" placeholder="Phone number" required=""/>
+<input data-en-placeholder="Email (optional)" data-rw-placeholder="Imeyili (si ngombwa)" id="customerEmail" placeholder="Email (optional)" type="email"/>
+<button data-en="Add Customer" data-rw="Ongeramo Umukiriya" type="submit">Add Customer</button>
+</form>
+</div>
+<div class="panel">
+<h2 data-en="Customer Records" data-rw="Amakuru y&rsquo;Abakiriya">Customer Records</h2>
+<input data-en-placeholder="Search by customer name or phone number..." data-rw-placeholder="Shakisha ukoresheje izina ry&rsquo;umukiriya cyangwa nimero ya telefone..." id="customerSearch" oninput="renderCustomers()" placeholder="Search by customer name or phone number..." type="text"/>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-en="Name" data-rw="Izina">Name</th>
+<th data-en="Phone" data-rw="Telefone">Phone</th>
+<th data-en="Email" data-rw="Imeyili">Email</th>
+<th data-en="Action" data-rw="Igikorwa">Action</th>
+</tr>
+</thead>
+<tbody id="customerList"></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- SALES -->
+<section class="page hidden" id="sales">
+<div class="panel">
+<h2 data-en="Record a Sale" data-rw="Andika Igicuruzwa Cyagurishijwe">Record a Sale</h2>
+<form id="saleForm">
+<label data-en="Select Customer" data-rw="Hitamo Umukiriya" for="saleCustomer">Select Customer</label>
+<select id="saleCustomer" required="">
+<option data-en="Select Customer" data-rw="Hitamo Umukiriya" value="">Select Customer</option>
+</select>
+<select id="saleProduct" required="">
+<option data-en="Select product" data-rw="Hitamo Igicuruzwa" value="">Select product</option>
+</select>
+<input data-en-placeholder="Quantity sold" data-rw-placeholder="Umubare wagurishijwe" id="saleQuantity" min="1" placeholder="Quantity sold" required="" type="number"/>
+<button data-en="Record Sale" data-rw="Andika Igurisha" type="submit">Record Sale</button>
+</form>
+</div>
+<div class="panel">
+<h2 data-en="Sales Records" data-rw="Amakuru y&rsquo;Ibyagurishijwe">Sales Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-en="Product" data-rw="Igicuruzwa">Product</th>
+<th data-en="Quantity" data-rw="Umubare">Quantity</th>
+<th data-en="Total Price" data-rw="Igiciro Cyose">Total Price</th>
+<th data-en="Date" data-rw="Itariki">Date</th>
+<th data-en="Action" data-rw="Igikorwa">Action</th>
+</tr>
+</thead>
+<input data-en-placeholder="Search sales by product name..." data-rw-placeholder="Shakisha ibyagurishijwe ukoresheje izina ry&rsquo;igicuruzwa..." id="salesSearch" oninput="render()" placeholder="Search sales by product name..." type="text"/>
+<tbody id="salesList"></tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<script src="java.js"></script>
+</body>
+</html>

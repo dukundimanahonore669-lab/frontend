@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwinjira kwa Admin wa ERK</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>ERK Admin</h1>
+        <p>Electronic Repair Kirambo</p>
+
+        <form id="loginForm">
+
+            <label>Izina ukoresha</label>
+            <input type="text" id="username"
+                   placeholder="Andika izina ukoresha" required>
+
+            <label>Ijambo ry'ibanga</label>
+
+            <div class="password-container">
+                <input type="password" id="password"
+                       placeholder="Andika ijambo ry'ibanga" required>
+
+                <button type="button" id="togglePassword">
+                    👁
+                </button>
+            </div>
+
+            <button type="submit">Injira</button>
+
+            <p>
+                <a href="#" id="forgotPassword">
+                    Wibagiwe ijambo ry'ibanga?
+                </a>
+            </p>
+
+            <p id="loginMessage"></p>
+
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
